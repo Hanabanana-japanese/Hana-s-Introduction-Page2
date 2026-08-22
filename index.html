@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hana's — Japanese Learning Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9F3;
+    --card:#FFFFFF;
+    --ink:#2B2620;
+    --muted:#8a8074;
+    --coral:#F2637A;
+    --coral-deep:#DD4C64;
+    --pink-soft:#FFE7EB;
+    --gold:#F0AD4E;
+    --line:rgba(43,38,32,0.10);
+    --display:"Poppins",sans-serif;
+    --body:"Inter",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  section{padding:112px 0 72px;}
+  h1,h2,h3{font-family:var(--display);margin:0;}
+  p, h1, h2, h3{text-wrap:balance;}
+  .nowrap{white-space:nowrap;}
+  .eyebrow{
+    font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--coral);margin-bottom:14px;
+  }
+  .center{text-align:center;}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,249,243,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:var(--display);font-weight:800;font-size:22px;}
+  .brand span{color:var(--coral);}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--coral);color:#fff;font-weight:700;font-size:14px;
+    padding:11px 22px;border-radius:999px;border:none;cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .pill:hover{background:var(--coral-deep);transform:translateY(-1px);}
+  .pill.outline{background:transparent;color:var(--coral);border:1.5px solid var(--coral);}
+  .pill.outline:hover{background:var(--pink-soft);}
+  .nav .pill{padding:10px 20px;font-size:13px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 24px;text-align:center;}
+  .hero .eyebrow{justify-content:center;display:flex;}
+  .hero h1{font-size:clamp(22px, 6vw, 46px);line-height:1.18;font-weight:800;margin:0 auto;white-space:nowrap;}
+  .hero h1 em{font-style:normal;color:var(--coral);}
+  .hero-tagline{max-width:52ch;margin:22px auto 0;font-size:19px;font-weight:700;color:var(--coral-deep);}
+  .hero-sub{max-width:52ch;margin:10px auto 0;font-size:17px;color:#514a3f;}
+
+  /* ---------- FOR WHO ---------- */
+  .forwho-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+  .forwho-item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;display:flex;gap:14px;align-items:flex-start;font-size:15px;
+  }
+  .forwho-item .check{color:var(--coral);font-size:18px;flex-shrink:0;}
+
+  /* ---------- INSTRUCTOR ---------- */
+  .instructor{background:var(--card);border-radius:24px;margin:0 24px;}
+  .instructor-inner{max-width:960px;margin:0 auto;padding:72px 40px 8px;display:grid;grid-template-columns:.7fr 1.3fr;gap:44px;align-items:center;}
+  .photo-frame{
+    aspect-ratio:1/1;border-radius:18px;background:var(--pink-soft);
+    overflow:hidden;display:flex;align-items:center;justify-content:center;color:#c98894;font-size:13px;text-align:center;
+  }
+  .instructor h2{font-size:30px;margin-bottom:16px;}
+  .instructor-credentials{
+    list-style:none;margin:32px auto 0;padding:28px 40px 56px;max-width:960px;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;
+    border-top:1px solid var(--line);
+  }
+  .instructor-credentials li{font-size:14px;color:#514a3f;padding-left:18px;position:relative;}
+  .instructor-credentials li::before{content:"—";position:absolute;left:0;color:var(--coral);}
+
+  /* ---------- WHY ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px;}
+  .why-card{text-align:left;}
+  .point-num{
+    font-family:var(--display);font-weight:800;font-size:13px;color:#fff;background:var(--coral);
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .why-card h3{font-size:19px;margin-bottom:10px;line-height:1.35;}
+  .why-card p{margin:0;font-size:14px;color:var(--muted);}
+
+  /* ---------- INCLUDED ---------- */
+  .included-list{display:flex;flex-direction:column;gap:16px;margin-top:24px;}
+  .included-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+  /* photo cards (2x2 grid) */
+  .included-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 22px 24px;position:relative;
+  }
+  .included-card .num{
+    position:absolute;top:18px;left:18px;z-index:2;
+    font-family:var(--display);font-weight:800;font-size:14px;color:var(--coral);
+    background:var(--pink-soft);width:38px;height:38px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(43,38,32,0.08);
+  }
+  .included-card .card-thumb{
+    width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;margin-bottom:18px;
+    box-shadow:0 2px 10px rgba(43,38,32,0.10);
+    background:#F2EDE4;display:flex;align-items:center;justify-content:center;
+  }
+  .included-card .card-thumb img{width:100%;height:100%;object-fit:contain;display:block;}
+  .included-card h4{font-family:var(--body);font-weight:700;font-size:16px;margin:0 0 6px;text-align:center;}
+  .included-card p{margin:0;font-size:14px;color:var(--muted);text-align:center;}
+  .included-card .tag{
+    display:block;width:fit-content;margin:14px auto 0;
+    font-size:12px;font-weight:700;color:var(--coral);
+    background:var(--pink-soft);padding:6px 14px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* full-width row (no photo, e.g. Discord) */
+  .included-row{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 26px;display:flex;align-items:center;gap:20px;
+  }
+  .included-row .num{
+    font-family:var(--display);font-weight:800;font-size:14px;color:var(--coral);
+    background:var(--pink-soft);width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .included-row h4{font-family:var(--body);font-weight:700;font-size:16px;margin:0 0 4px;}
+  .included-row p{margin:0;font-size:14px;color:var(--muted);}
+  .included-row .tag{
+    margin-left:auto;font-size:12px;font-weight:700;color:var(--coral);
+    background:var(--pink-soft);padding:6px 12px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ---------- HOW TO START ---------- */
+  .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px;text-align:center;position:relative;}
+  .step-item{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 18px;
+  }
+  .step-item .ic{font-size:30px;margin-bottom:14px;}
+  .step-item h4{font-family:var(--body);font-weight:700;font-size:15px;margin:0 0 6px;}
+  .step-item p{font-size:13px;color:var(--muted);margin:0;}
+
+  /* ---------- PRICING ---------- */
+  .pricing{background:var(--card);border-radius:24px;margin:0 24px;}
+  .pricing-inner{max-width:1040px;margin:0 auto;padding:80px 40px;}
+  .note-original{
+    text-align:center;font-size:13px;color:var(--muted);margin:14px 0 40px;
+  }
+  .note-original s{color:#c7bfb1;}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .plan{
+    border:1.5px solid var(--line);border-radius:18px;padding:34px 30px;position:relative;background:var(--cream);
+  }
+  .plan.featured{border-color:var(--coral);background:#fff;}
+  .plan-badge{
+    position:absolute;top:-13px;left:28px;background:var(--coral);color:#fff;
+    font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 14px;border-radius:999px;
+  }
+  .plan-name{font-family:var(--display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:10px;}
+  .plan-price{font-family:var(--display);font-weight:800;font-size:38px;}
+  .plan-price sup{font-size:14px;font-weight:600;font-family:var(--body);}
+  .plan-fee{font-size:13px;color:var(--muted);margin:6px 0 22px;}
+  .plan ul{list-style:none;margin:0 0 26px;padding:0;}
+  .plan li{font-size:14px;padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px;}
+  .plan li:first-child{border-top:none;}
+  .plan li::before{content:"✓";color:var(--coral);font-weight:700;flex-shrink:0;}
+  .plan .pill{width:100%;justify-content:center;display:flex;}
+  .save-line{text-align:center;font-size:13px;color:var(--muted);margin-top:24px;}
+  .save-line b{color:var(--coral-deep);}
+
+  /* ---------- STUDENT REVIEWS ---------- */
+  .reviews-meta{
+    text-align:center;font-size:13px;color:var(--muted);margin-top:-8px;margin-bottom:40px;
+  }
+  .reviews-meta b{color:var(--ink);}
+  .reviews-grid{
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .reviews-col{
+    flex:1 1 0;display:flex;flex-direction:column;gap:18px;min-width:0;
+  }
+  .review-card{
+    cursor:pointer;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .review-card img{width:100%;display:block;border-radius:10px;}
+  .review-card:hover{transform:translateY(-3px);opacity:.92;}
+  .reviews-more{
+    text-align:center;font-size:14px;color:var(--muted);margin-top:34px;
+  }
+  .reviews-more a{color:var(--coral);font-weight:700;}
+  .reviews-more a:hover{text-decoration:underline;}
+
+  /* review pop animation */
+  @keyframes reviewPop{
+    0%{transform:scale(.9);opacity:0;}
+    55%{transform:scale(1.04);opacity:1;}
+    75%{transform:scale(.98);}
+    100%{transform:scale(1);}
+  }
+  .review-modal-overlay{
+    position:fixed;inset:0;background:rgba(43,38,32,.55);backdrop-filter:blur(2px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:24px;
+  }
+  .review-modal-overlay.open{display:flex;}
+  .review-modal{
+    background:var(--card);border-radius:16px;max-width:460px;width:100%;
+    padding:10px;position:relative;animation:reviewPop .38s cubic-bezier(.34,1.56,.64,1);
+  }
+  .review-modal img{width:100%;display:block;border-radius:10px;}
+  .review-modal-close{
+    position:absolute;top:-14px;right:-14px;background:var(--ink);color:#fff;border:none;cursor:pointer;
+    font-size:16px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:700px;margin:44px auto 0;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:20px 0;font-family:var(--body);font-weight:700;font-size:15px;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq-q .mark{color:var(--coral);transition:transform .2s ease;flex-shrink:0;}
+  .faq-item.open .faq-q .mark{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-item.open .faq-a{max-height:200px;}
+  .faq-a p{margin:0 0 20px;font-size:14px;color:var(--muted);max-width:58ch;}
+
+  /* ---------- CLOSING ---------- */
+  .closing{text-align:center;}
+  .closing h2{font-size:32px;max-width:18ch;margin:0 auto 14px;}
+  .closing p{color:var(--muted);margin:0 0 30px;}
+
+  footer{padding:32px 0;text-align:center;font-size:12px;color:var(--muted);}
+
+  @media(max-width:820px){
+    section{padding:52px 0;}
+    .hero{padding:48px 0 20px;}
+    .hero-tagline{font-size:16px;}
+    .hero-sub{font-size:14.5px;}
+    h2{font-size:clamp(19px,6vw,26px) !important;}
+    .why-grid,.plans{grid-template-columns:1fr;}
+    .instructor-inner{grid-template-columns:.8fr 1.2fr;gap:16px;padding:32px 20px 4px;align-items:start;}
+    .instructor-inner .photo-frame{width:100%;max-width:none;aspect-ratio:3/4;margin-top:30px;}
+    .instructor-inner p{font-size:13px !important;}
+    .instructor h2{margin-bottom:8px;}
+    .forwho-grid{grid-template-columns:1fr 1fr;gap:10px;}
+    .forwho-item{padding:14px 12px;font-size:13px;gap:8px;}
+    .steps-row{grid-template-columns:1fr 1fr;row-gap:20px;}
+    .stat{padding:16px 18px;}
+    .instructor-credentials{padding:20px 24px 40px;gap:8px 20px;}
+    .pricing-inner{padding:48px 24px;}
+    .included-grid{grid-template-columns:1fr;}
+    .included-card{padding:20px 18px 22px;}
+    .included-row{flex-wrap:wrap;}
+    .included-row .tag{margin-left:0;}
+    .reviews-grid{flex-direction:column;}
+    .why-grid{gap:20px;}
+    .included-list{gap:10px;}
+  }
+  @media(max-width:480px){
+    .forwho-grid{grid-template-columns:1fr;}
+  }
+  /* ---------- SCROLL REVEAL ANIMATION ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);
+    transition-delay:var(--reveal-delay, 0s);
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">Hana<span>'s</span></div>
+    <a href="javascript:void(0);" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});" class="pill">Join Hana's →</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero wrap">
+  <div class="eyebrow">Online Japanese Community</div>
+  <h1>Learn it. Speak it. <em>Keep going.</em></h1>
+  <p class="hero-tagline">Forget the complexity. Enjoy simple, organized, and fun learning.</p>
+  <p class="hero-sub">A monthly membership to build natural, confident Japanese — with <span class="nowrap">live group lessons</span>, <span class="nowrap">video lessons</span>, and a community with you every step.</p>
+  <a href="javascript:void(0);" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});" class="pill" style="margin-top:26px;">Join Hana's →</a>
+</header>
+
+<!-- ============ FOR WHO ============ -->
+<section class="wrap">
+  <div class="eyebrow center" style="justify-content:center;display:flex;">For Who</div>
+  <h2 class="center" style="font-size:30px;">This is for you if...</h2>
+  <div class="forwho-grid">
+    <div class="forwho-item"><span class="check">✓</span>You want to have smooth conversations in Japanese</div>
+    <div class="forwho-item"><span class="check">✓</span>You want to speak more natural Japanese</div>
+    <div class="forwho-item"><span class="check">✓</span>You dream of living or working in Japan</div>
+    <div class="forwho-item"><span class="check">✓</span>You want to talk with Japanese friends in Japanese</div>
+    <div class="forwho-item"><span class="check">✓</span>You want an environment that keeps you motivated</div>
+    <div class="forwho-item"><span class="check">✓</span>You want to enjoy anime and manga without subtitles</div>
+  </div>
+</section>
+
+<!-- ============ WHY HANA'S ============ -->
+<section class="wrap" style="padding-top:56px;">
+  <div class="eyebrow center" style="justify-content:center;display:flex;">Why Hana's</div>
+  <h2 class="center" style="font-size:30px;">3 Reasons to Learn with Hana's</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="point-num">01</div>
+      <h3>Learn, Speak &amp; Connect — All in One Place</h3>
+      <p>Video lessons to learn, live group lessons to speak, and a community to keep you going — instead of piecing it together yourself.</p>
+    </div>
+    <div class="why-card">
+      <div class="point-num">02</div>
+      <h3>Fully Online, Learn Anywhere</h3>
+      <p>Lessons, videos, and community — all online. Join a session or watch a lesson from anywhere in the world.</p>
+    </div>
+    <div class="why-card">
+      <div class="point-num">03</div>
+      <h3>Never Learn Alone</h3>
+      <p>A Discord community of learners working toward the same goal, plus occasional in-person events in Japan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S INCLUDED ============ -->
+<section class="wrap" style="padding-top:56px;">
+  <div class="eyebrow center" style="justify-content:center;display:flex;">What's Included</div>
+  <h2 class="center" style="font-size:30px;">Your Hana's Membership</h2>
+  <div class="included-list">
+    <div class="included-grid">
+      <div class="included-card">
+        <div class="num">01</div>
+        <div class="card-thumb"><img src="images/included/member_site.jpg" alt="Hana's Member Site"></div>
+        <h4>Hana's Member Site</h4>
+        <p>A learning roadmap, vocabulary trainer, flashcards, listening practice, and grammar resources.</p>
+        <div class="tag">24/7 Access</div>
+      </div>
+      <div class="included-card">
+        <div class="num">02</div>
+        <div class="card-thumb"><img src="images/included/video_lessons.jpg" alt="Video Lessons"></div>
+        <h4>Video Lessons</h4>
+        <p>39 video lessons covering beginner through advanced Japanese, available anytime.</p>
+        <div class="tag">39 videos</div>
+      </div>
+      <div class="included-card">
+        <div class="num">03</div>
+        <div class="card-thumb"><img src="images/included/live_group_lessons.jpg" alt="Live Group Lessons"></div>
+        <h4>Live Group Lessons</h4>
+        <p>Two group lessons every week, open to every level, with replays available.</p>
+        <div class="tag">2x / week</div>
+      </div>
+      <div class="included-card">
+        <div class="num">04</div>
+        <div class="card-thumb"><img src="images/included/in_person_events.jpg" alt="In-Person Events in Japan"></div>
+        <h4>In-Person Events in Japan</h4>
+        <p>Occasional meetups to use your Japanese in real life and meet the community offline.</p>
+        <div class="tag">Occasional</div>
+      </div>
+    </div>
+    <div class="included-row">
+      <div class="num">05</div>
+      <div><h4>Hana's Discord Community</h4><p>Connect with fellow learners, ask questions, and stay motivated between lessons.</p></div>
+      <div class="tag">Included</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO START ============ -->
+<section class="wrap" style="padding-top:56px;">
+  <div class="eyebrow center" style="justify-content:center;display:flex;">How to Start</div>
+  <h2 class="center" style="font-size:30px;">How to Get Started</h2>
+  <div class="steps-row">
+    <div class="step-item"><div class="ic">👆</div><h4>Join Hana's</h4><p>Choose your plan and enroll</p></div>
+    <div class="step-item"><div class="ic">📩</div><h4>Get Access</h4><p>Receive your login within 24hrs</p></div>
+    <div class="step-item"><div class="ic">🗣️</div><h4>Join a Lesson</h4><p>Sign up for your first group lesson</p></div>
+    <div class="step-item"><div class="ic">🌸</div><h4>Keep Going</h4><p>Learn, speak, and grow every week</p></div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="pricing">
+    <div class="pricing-inner">
+      <div class="eyebrow center" style="justify-content:center;display:flex;">Pricing</div>
+      <h2 class="center" style="font-size:30px;">Hana's Membership</h2>
+      <p class="note-original">Originally planned at <s>$120/month</s> — open now at launch pricing</p>
+
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price">$87<sup>/mo</sup></div>
+          <div class="plan-fee">+ $300 one-time enrollment fee<br>First payment: $387</div>
+          <ul>
+            <li>2 live group lessons every week</li>
+            <li>39 video lessons</li>
+            <li>Hana's member site</li>
+            <li>Discord community &amp; events</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <a href="https://buy.stripe.com/14A3cp2q2gn21qq0QLcIE09" target="_blank" rel="noopener" class="pill outline">Join Monthly →</a>
+        </div>
+
+        <div class="plan featured">
+          <div class="plan-badge">Best Value</div>
+          <div class="plan-name">Annual</div>
+          <div class="plan-price">$1,044<sup>/yr</sup></div>
+          <div class="plan-fee">Enrollment fee waived<br>≈ $87/month, billed yearly</div>
+          <ul>
+            <li>Everything in the Monthly plan</li>
+            <li>$300 enrollment fee waived</li>
+            <li>One payment, no monthly billing</li>
+            <li>Best for a full year of learning</li>
+          </ul>
+          <a href="https://buy.stripe.com/3cIbIVggSeeU1qq571cIE0a" target="_blank" rel="noopener" class="pill">Join Annually →</a>
+        </div>
+      </div>
+      <p class="save-line">Paying monthly for a year totals $1,344. The annual plan saves the <b>full $300 enrollment fee</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTRUCTOR ============ -->
+<section>
+  <div class="instructor">
+    <div class="instructor-inner">
+      <div class="photo-frame"><img src="images/instructor/photo_1.png" alt="Hanaka" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"></div>
+      <div>
+        <div class="eyebrow">Instructor</div>
+        <h2>Hi, I'm Hanaka!</h2>
+        <p style="color:#514a3f;font-size:15px;margin:0;">Through practical, conversation-focused lessons and a community that practices together, you'll build real Japanese skills you can use every day.</p>
+      </div>
+    </div>
+    <ul class="instructor-credentials">
+      <li>5+ years of teaching experience</li>
+      <li>671+ students taught</li>
+      <li>4,847+ lessons completed</li>
+      <li>Rating ★5.0</li>
+      <li>Top 1% on italki (out of 500+)</li>
+      <li>Live group lessons, twice a week</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ============ STUDENT REVIEWS ============ -->
+<section class="wrap" id="reviews">
+  <div class="eyebrow center" style="justify-content:center;display:flex;">Student Reviews</div>
+  <h2 class="center" style="font-size:30px;">What My Students Say</h2>
+  <p class="reviews-meta">From italki · <b>86 reviews shown</b> · Overall Rating <b>★5.0</b> · Reviews are posted as originally written</p>
+
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="reviews-col" id="reviewsCol0"></div>
+    <div class="reviews-col" id="reviewsCol1"></div>
+    <div class="reviews-col" id="reviewsCol2"></div>
+  </div>
+
+  <button class="pill outline" id="reviewsShowMore" style="display:flex;margin:36px auto 0;">Show More ▼</button>
+  <p class="reviews-more">All reviews are available on <a href="https://www.italki.com/en/teacher/7055321" target="_blank" rel="noopener">Hanaka's italki profile →</a></p>
+</section>
+
+<div class="review-modal-overlay" id="reviewModalOverlay">
+  <div class="review-modal" id="reviewModal">
+    <button class="review-modal-close" id="reviewModalClose">✕</button>
+    <img id="reviewModalImg" src="" alt="Student review">
+  </div>
+</div>
+
+<script type="application/json" id="reviewsData">["images/reviews/review_01.png", "images/reviews/review_02.png", "images/reviews/review_03.png", "images/reviews/review_04.png", "images/reviews/review_05.png", "images/reviews/review_06.png", "images/reviews/review_07.png", "images/reviews/review_08.png", "images/reviews/review_09.png", "images/reviews/review_10.png", "images/reviews/review_11.png", "images/reviews/review_12.png", "images/reviews/review_13.png", "images/reviews/review_14.png", "images/reviews/review_15.png", "images/reviews/review_16.png", "images/reviews/review_17.png", "images/reviews/review_18.png", "images/reviews/review_19.png", "images/reviews/review_20.png", "images/reviews/review_21.png", "images/reviews/review_22.png", "images/reviews/review_23.png", "images/reviews/review_24.png", "images/reviews/review_25.png", "images/reviews/review_26.png", "images/reviews/review_27.png", "images/reviews/review_28.png", "images/reviews/review_29.png", "images/reviews/review_30.png", "images/reviews/review_31.png", "images/reviews/review_32.png", "images/reviews/review_33.png", "images/reviews/review_34.png", "images/reviews/review_35.png", "images/reviews/review_36.png", "images/reviews/review_37.png", "images/reviews/review_38.png", "images/reviews/review_39.png", "images/reviews/review_40.png", "images/reviews/review_41.png", "images/reviews/review_42.png", "images/reviews/review_43.png", "images/reviews/review_44.png", "images/reviews/review_45.png", "images/reviews/review_46.png", "images/reviews/review_47.png", "images/reviews/review_48.png", "images/reviews/review_49.png", "images/reviews/review_50.png", "images/reviews/review_51.png", "images/reviews/review_52.png", "images/reviews/review_53.png", "images/reviews/review_54.png", "images/reviews/review_55.png", "images/reviews/review_56.png", "images/reviews/review_57.png", "images/reviews/review_58.png", "images/reviews/review_59.png", "images/reviews/review_60.png", "images/reviews/review_61.png", "images/reviews/review_62.png", "images/reviews/review_63.png", "images/reviews/review_64.png", "images/reviews/review_65.png", "images/reviews/review_66.png", "images/reviews/review_67.png", "images/reviews/review_68.png", "images/reviews/review_69.png", "images/reviews/review_70.png", "images/reviews/review_71.png", "images/reviews/review_72.png", "images/reviews/review_73.png", "images/reviews/review_74.png", "images/reviews/review_75.png", "images/reviews/review_76.png", "images/reviews/review_77.png", "images/reviews/review_78.png", "images/reviews/review_79.png", "images/reviews/review_80.png", "images/reviews/review_81.png", "images/reviews/review_82.png", "images/reviews/review_83.png", "images/reviews/review_84.png", "images/reviews/review_85.png", "images/reviews/review_86.png"]</script>
+<script type="application/json" id="reviewsAspectRatios">[0.5415, 1.0581, 0.4215, 1.0123, 1.2062, 1.1319, 0.7339, 0.6135, 0.8062, 1.0708, 0.9321, 0.4877, 0.5494, 0.5477, 0.6173, 0.4753, 0.9383, 1.9814, 0.7446, 0.4167, 0.4154, 1.0619, 0.5463, 0.48, 0.7469, 0.9939, 0.4185, 0.4185, 0.5508, 0.7446, 0.7438, 1.3262, 0.6748, 0.6749, 0.3653, 0.48, 0.5508, 0.4923, 0.4154, 0.8727, 0.4832, 0.6092, 0.4832, 0.5491, 0.3467, 1.6472, 0.7415, 0.6062, 0.6092, 0.9385, 0.7485, 0.5446, 0.5521, 0.4846, 0.5525, 0.8716, 0.7469, 0.6116, 1.0, 0.5508, 0.7415, 0.8092, 1.6574, 0.6074, 1.1975, 1.3129, 0.8135, 1.2031, 0.6204, 0.6104, 0.6154, 0.48, 0.6123, 0.608, 0.5542, 0.4816, 0.5494, 0.419, 0.4862, 0.8098, 0.6789, 0.6135, 0.4862, 0.3549, 0.8796, 0.8738]</script>
+
+<!-- ============ FAQ ============ -->
+<section class="wrap">
+  <div class="eyebrow center" style="justify-content:center;display:flex;">FAQ</div>
+  <h2 class="center" style="font-size:30px;">Frequently Asked Questions</h2>
+  <div class="faq">
+    <div class="faq-item open">
+      <button class="faq-q">Is this suitable for complete beginners? <span class="mark">▼</span></button>
+      <div class="faq-a"><p>Absolutely. Even if you don't know hiragana yet, you're welcome — the member site and group lessons are built to support every level.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How often are the group lessons? <span class="mark">▼</span></button>
+      <div class="faq-a"><p>Two live group lessons every week, open to every level. Can't make it live? Every session is recorded.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What language are lessons conducted in? <span class="mark">▼</span></button>
+      <div class="faq-a"><p>Lessons are conducted in English, so no Japanese is needed to start. We gradually increase Japanese as you improve.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I cancel anytime? <span class="mark">▼</span></button>
+      <div class="faq-a"><p>Yes, the monthly plan has no minimum commitment. The one-time enrollment fee (waived on the annual plan) unlocks lifetime access to the videos and member site.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What payment methods are accepted? <span class="mark">▼</span></button>
+      <div class="faq-a"><p>We accept major credit cards (Visa, Mastercard, Amex). For other payment methods, message us on Discord.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="wrap closing">
+  <h2>Your Japanese journey starts today.</h2>
+  <p>Take the first step toward speaking with confidence.</p>
+  <a href="javascript:void(0);" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});" class="pill">Join Hana's →</a>
+</section>
+
+<footer>© 2025 Hana's Japanese Community · All Rights Reserved</footer>
+
+<script>
+  /* ---------- SCROLL REVEAL ANIMATION ---------- */
+  (function(){
+    const groupSelectors = [
+      '.forwho-grid > .forwho-item',
+      '.why-grid > .why-card',
+      '.included-grid > .included-card',
+      '.included-list > .included-row',
+      '.steps-row > .step-item',
+      '.plans > .plan',
+      '.faq > .faq-item',
+      '.start-grid > .start-card'
+    ];
+    const soloSelectors = [
+      '.hero .eyebrow', '.hero h1', '.hero-tagline', '.hero-sub', '.hero > a.pill',
+      'section > .eyebrow', 'section h2',
+      '.instructor-inner .photo-frame', '.instructor-inner > div:last-child',
+      '.instructor-credentials',
+      '.reviews-meta', '.reviews-grid', '#reviewsShowMore', '.reviews-more',
+      '.closing h2', '.closing p', '.closing > a.pill',
+      '.note-original'
+    ];
+
+    groupSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', (Math.min(i, 6) * 0.08) + 's');
+      });
+    });
+    soloSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => el.classList.add('reveal'));
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  })();
+
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ---- Student reviews: real screenshots, data-driven render + Show More + pop interaction ---- */
+  const reviewImages = JSON.parse(document.getElementById('reviewsData').textContent);
+  const reviewAspectRatios = JSON.parse(document.getElementById('reviewsAspectRatios').textContent);
+  const PAGE_SIZE = 9;
+  let shown = 0;
+
+  const grid = document.getElementById('reviewsGrid');
+  const cols = [
+    document.getElementById('reviewsCol0'),
+    document.getElementById('reviewsCol1'),
+    document.getElementById('reviewsCol2')
+  ];
+  const showMoreBtn = document.getElementById('reviewsShowMore');
+
+  // Track each column's running total height (using aspect ratio as a proxy,
+  // since all columns share equal width). Every new card goes into whichever
+  // column is currently shortest, so all 3 stay visually balanced the whole way through.
+  const colHeights = [0, 0, 0];
+
+  function renderNextBatch(){
+    const next = reviewImages.slice(shown, shown + PAGE_SIZE);
+    next.forEach((src, idx)=>{
+      const globalIndex = shown + idx;
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.dataset.review = globalIndex;
+      const img = document.createElement('img');
+      img.alt = 'Student review';
+      img.loading = 'lazy';
+      img.src = src;
+      card.appendChild(img);
+
+      let targetCol = 0;
+      for(let i=1;i<colHeights.length;i++){
+        if(colHeights[i] < colHeights[targetCol]) targetCol = i;
+      }
+      cols[targetCol].appendChild(card);
+      colHeights[targetCol] += (reviewAspectRatios[globalIndex] || 1) + 0.06; // +gap allowance
+    });
+    shown += next.length;
+    if(shown >= reviewImages.length){
+      showMoreBtn.style.display = 'none';
+    }
+  }
+
+  renderNextBatch();
+  showMoreBtn.addEventListener('click', renderNextBatch);
+
+  function playPop(){
+    try{
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new Ctx();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(680, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.09);
+      g.gain.setValueAtTime(0.16, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+      o.connect(g); g.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + 0.14);
+    }catch(e){ /* audio not available */ }
+  }
+
+  const overlay = document.getElementById('reviewModalOverlay');
+  const modal = document.getElementById('reviewModal');
+  const modalImg = document.getElementById('reviewModalImg');
+  const modalClose = document.getElementById('reviewModalClose');
+
+  grid.addEventListener('click', (e)=>{
+    const card = e.target.closest('.review-card');
+    if(!card) return;
+    modalImg.src = reviewImages[parseInt(card.dataset.review, 10)];
+    modal.style.animation = 'none';
+    void modal.offsetWidth; /* restart animation */
+    modal.style.animation = '';
+    overlay.classList.add('open');
+    playPop();
+  });
+
+  function closeReviewModal(){ overlay.classList.remove('open'); }
+  modalClose.addEventListener('click', closeReviewModal);
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeReviewModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeReviewModal(); });
+</script>
+
+</body>
+</html>
